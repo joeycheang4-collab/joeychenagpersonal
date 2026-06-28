@@ -1,0 +1,316 @@
+/* ==================== 🌸 1. 基礎變數與色彩 ==================== */
+:root {
+  --base-peach: #fff4f2;
+  --macaron-yellow: #fffceb;
+  --macaron-green: #f2fff6;
+  --macaron-purple: #faf4ff;
+  --macaron-blue: #f0f6ff;
+  --macaron-peach: #fff6ee;
+
+  --chinese-font: "Noto Serif TC", "Noto Serif", serif;
+  --english-font: "Playfair Display", serif;
+  --text-main: #22332a;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background-color: var(--base-peach);
+  color: var(--text-main);
+  overflow-x: hidden;
+  scroll-behavior: smooth;
+}
+
+body,
+p,
+h2,
+h3,
+li,
+span,
+a,
+strong {
+  font-family: var(--chinese-font);
+  line-height: 1.7;
+}
+
+.bg-macaron-yellow {
+  background-color: var(--macaron-yellow);
+}
+.bg-macaron-green {
+  background-color: var(--macaron-green);
+}
+.bg-macaron-purple {
+  background-color: var(--macaron-purple);
+}
+.bg-macaron-blue {
+  background-color: var(--macaron-blue);
+}
+.bg-macaron-peach {
+  background-color: var(--macaron-peach);
+}
+
+/* ==================== 🛠️ 2. 導航欄樣式 ==================== */
+.navbar {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  z-index: 1000;
+}
+
+.nav-links {
+  display: flex;
+  list-style: none;
+  background: rgba(255, 255, 255, 0.9);
+  backdrop-filter: blur(8px);
+  padding: 6px 16px;
+  border-radius: 30px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+  gap: 5px;
+}
+
+.nav-links a {
+  text-decoration: none;
+  color: var(--text-main);
+  font-weight: 600;
+  font-size: 0.9rem;
+  padding: 6px 12px;
+  border-radius: 20px;
+  transition: background 0.3s;
+}
+
+.nav-links a:hover {
+  background-color: #fff0ee;
+}
+
+#musicNavBtn {
+  background-color: #fff5f4;
+  border: 1px dashed #f5c4bc;
+}
+
+.menu-toggle {
+  display: none;
+  font-size: 1.6rem;
+  background: #ffffff;
+  padding: 8px;
+  border-radius: 50%;
+  cursor: pointer;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+/* ==================== 🌸 3. 首頁歡迎屏 ==================== */
+.hero-section {
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  position: relative;
+  background: url("https://a1.ax1x.com/2026/06/23/FTIhe.png") no-repeat center
+    center/cover;
+}
+
+.hero-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(255, 253, 250, 0.45);
+  z-index: 1;
+}
+
+.hero-content {
+  width: 100%;
+  max-width: 650px;
+  padding: 20px;
+  position: relative;
+  z-index: 5;
+}
+
+.my-name {
+  font-family: var(--chinese-font);
+  font-size: 3.8rem;
+  font-weight: 900;
+  letter-spacing: 8px;
+  margin-bottom: 12px;
+  background: linear-gradient(180deg, #1e3a8a 0%, #172554 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(1px 1px 1px rgba(255, 255, 255, 0.8));
+}
+
+.typing-container {
+  display: inline-block;
+  margin-bottom: 35px;
+}
+
+.my-english-name {
+  font-family: var(--english-font);
+  font-size: 2.5rem;
+  font-weight: 700;
+  font-style: italic;
+  letter-spacing: 2px;
+  background: linear-gradient(to right, #6d28d9 0%, #4c1d95 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(1px 1px 1px rgba(255, 255, 255, 0.9));
+  white-space: nowrap;
+  overflow: hidden;
+  border-right: 3px solid #6d28d9;
+  width: 0;
+  animation: write-from-left 4s steps(15, end) infinite,
+    blink-caret 0.75s step-end infinite;
+}
+
+@keyframes write-from-left {
+  0% {
+    width: 0;
+  }
+  45% {
+    width: 100%;
+  }
+  70% {
+    width: 100%;
+  }
+  90% {
+    width: 0;
+  }
+  100% {
+    width: 0;
+  }
+}
+
+@keyframes blink-caret {
+  from,
+  to {
+    border-color: transparent;
+  }
+  50% {
+    border-color: #6d28d9;
+  }
+}
+
+.slogan-box {
+  background-color: #ffffff;
+  padding: 15px 35px;
+  border-radius: 35px;
+  display: inline-block;
+  box-shadow: 0 10px 25px rgba(255, 123, 120, 0.15);
+  border: 2px solid #ffdfdd;
+}
+
+.hero-slogan {
+  font-family: var(--chinese-font);
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: #2f3e34;
+  white-space: nowrap;
+}
+
+.avatar-container {
+  position: relative;
+  width: 170px;
+  height: 170px;
+  margin: 0 auto 40px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.avatar-wrapper {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  border: 5px solid #ffffff;
+  overflow: hidden;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.06);
+  z-index: 10;
+  background-color: #fff;
+}
+
+.avatar {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.circular-visualizer {
+  position: absolute;
+  width: 170px;
+  height: 170px;
+  z-index: 2;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  pointer-events: none;
+}
+
+/* ==================== 🌸 4. 內頁與排版結構 ==================== */
+.content-section {
+  padding: 95px 20px;
+  position: relative;
+  z-index: 10;
+}
+
+.container {
+  max-width: 950px;
+  margin: 0 auto;
+}
+
+.section-title {
+  font-family: var(--chinese-font);
+  font-size: 2rem;
+  font-weight: 900;
+  text-align: center;
+  margin-bottom: 45px;
+}
+
+.info-card {
+  background: #ffffff;
+  padding: 35px;
+  border-radius: 24px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.01);
+  border: 1px solid rgba(0, 0, 0, 0.02);
+}
+
+.info-card a {
+  color: #1e3a8a;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.info-card a:hover {
+  text-decoration: underline;
+  color: #6d28d9;
+}
+
+/* 響應式 RWD 斷點設定 */
+@media (max-width: 768px) {
+  .menu-toggle {
+    display: block;
+  }
+  .nav-links {
+    display: none;
+    flex-direction: column;
+    position: absolute;
+    top: 55px;
+    right: 0;
+    width: 160px;
+    border-radius: 16px;
+    padding: 10px;
+  }
+  .nav-links.active {
+    display: flex;
+  }
+  .my-name {
+    font-size: 2.8rem;
+  }
+  .my-english-name {
+    font-size: 1.8rem;
+  }
+}
